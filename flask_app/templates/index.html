@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Recommendation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #e0f7fa, #f4f6fb);
+        overflow-x: hidden;
+      }
+
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .form-card {
+        width: 100%;
+        max-width: 900px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+      .form-card:hover {
+        transform: translateY(-5px);
+      }
+
+      h2 {
+        text-align: center;
+        color: #22409a;
+        font-weight: 700;
+        margin-bottom: 32px;
+        font-size: 2em;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 30px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: #444;
+        font-weight: 500;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d9dbe7;
+        border-radius: 10px;
+        background: #f9fafb;
+        font-size: 1em;
+        transition: all 0.3s;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus {
+        border-color: #22409a;
+        background: #fff;
+        outline: none;
+        box-shadow: 0 0 10px rgba(34, 64, 154, 0.2);
+      }
+
+      input[type="submit"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(90deg, #22409a 0%, #5e72eb 100%);
+        border: none;
+        color: #fff;
+        font-size: 1.1em;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(34, 64, 154, 0.2);
+      }
+
+      input[type="submit"]:hover {
+        background: linear-gradient(90deg, #5e72eb 0%, #22409a 100%);
+        box-shadow: 0 8px 20px rgba(34, 64, 154, 0.3);
+      }
+
+      .result {
+        grid-column: 1 / -1;
+        margin-top: 20px;
+        text-align: center;
+        background: #e6f7ff;
+        color: #22409a;
+        font-size: 1.2em;
+        padding: 18px;
+        border-radius: 10px;
+        font-weight: 500;
+        border: 1px solid #91d5ff;
+        box-shadow: 0 4px 12px rgba(34, 64, 154, 0.05);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 800px) {
+        form {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .form-card {
+          padding: 30px 20px;
+        }
+        h2 {
+          font-size: 1.6em;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .form-card {
+          padding: 20px 15px;
+        }
+        h2 {
+          font-size: 1.4em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-card">
+        <h2>Crop Recommendation System</h2>
+        <form method="post" autocomplete="off">
+          <div>
+            <label for="N">Nitrogen (N)</label>
+            <input type="text" name="N" id="N" required />
+          </div>
+          <div>
+            <label for="P">Phosphorous (P)</label>
+            <input type="text" name="P" id="P" required />
+          </div>
+          <div>
+            <label for="K">Potassium (K)</label>
+            <input type="text" name="K" id="K" required />
+          </div>
+          <div>
+            <label for="temperature">Temperature (°C)</label>
+            <input type="text" name="temperature" id="temperature" required />
+          </div>
+          <div>
+            <label for="humidity">Humidity (%)</label>
+            <input type="text" name="humidity" id="humidity" required />
+          </div>
+          <div>
+            <label for="ph">Soil pH</label>
+            <input type="text" name="ph" id="ph" required />
+          </div>
+          <div>
+            <label for="rainfall">Rainfall (mm)</label>
+            <input type="text" name="rainfall" id="rainfall" required />
+          </div>
+
+          <input type="submit" value="Predict Recommended Crop" />
+
+          {% if prediction %}
+          <div class="result">
+            Recommended Crop: <strong>{{ prediction }}</strong>
+          </div>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+
+    <!-- JavaScript to clear results on refresh -->
+    <!-- <script>
+      window.addEventListener("load", () => {
+        const resultBox = document.querySelector(".result");
+        if (resultBox) {
+          resultBox.remove();
+        }
+      });
+    </script> -->
+  </body>
+</html>
